@@ -875,6 +875,38 @@ static void SV_RestoreMoveInterpolant( sv_client_t *cl )
 
 /*
 ===========
+SV_BHop_JumpBoost
+
+SA speedrun helper: adds a fraction of horizontal speed on every jump
+takeoff (ground-to-air transition with +jump held and upward velocity).
+Mirrored on the predicting client by CL_BHop_PredictJumpBoost, keep
+the conditions in sync.
+===========
+*/
+static void SV_BHop_JumpBoost( edict_t *clent, const usercmd_t *ucmd, qboolean was_onground )
+{
+	float	gain = sv_bhop_jumpboost.value;
+
+	if( gain <= 0.0f || !sv_cheats.value )
+		return;
+
+	// only on the ground -> air transition caused by an actual jump
+	if( !was_onground || FBitSet( clent->v.flags, FL_ONGROUND ))
+		return;
+
+	if( !FBitSet( ucmd->buttons, IN_JUMP ) || clent->v.velocity[2] <= 0.0f )
+		return;
+
+	if( clent->v.waterlevel >= 2 || clent->v.movetype != MOVETYPE_WALK )
+		return;
+
+	gain = Q_min( gain, 1.0f );
+	clent->v.velocity[0] *= 1.0f + gain;
+	clent->v.velocity[1] *= 1.0f + gain;
+}
+
+/*
+===========
 SV_RunCmd
 ===========
 */
@@ -883,6 +915,7 @@ void SV_RunCmd( sv_client_t *cl, usercmd_t *ucmd, int random_seed )
 	edict_t	*clent;
 	double	frametime;
 	usercmd_t cmd;
+	qboolean	was_onground;
 
 	// if the player got kicked, do not process commands
 	if( cl->state <= cs_zombie )
@@ -955,11 +988,16 @@ void SV_RunCmd( sv_client_t *cl, usercmd_t *ucmd, int random_seed )
 	// setup playermove state
 	SV_SetupPMove( svgame.pmove, cl, ucmd, cl->physinfo );
 
+	was_onground = FBitSet( clent->v.flags, FL_ONGROUND ) ? true : false;
+
 	// motor!
 	svgame.dllFuncs.pfnPM_Move( svgame.pmove, true );
 
 	// copy results back to client
 	SV_FinishPMove( svgame.pmove, cl );
+
+	// SA speedrun helper, only active with sv_cheats 1
+	SV_BHop_JumpBoost( clent, ucmd, was_onground );
 
 	if( clent->v.solid != SOLID_NOT && !sv.playersonly )
 	{

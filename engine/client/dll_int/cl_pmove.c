@@ -930,6 +930,9 @@ static void CL_RunUsercmd( local_state_t *from, local_state_t *to, usercmd_t *u,
 		// copy results back to client
 		CL_FinishPMove( clgame.pmove, to );
 
+		// mirror server-side SA speedrun jump boost to avoid prediction errors
+		CL_BHop_PredictJumpBoost( from, to, &cmd );
+
 		if( clgame.pmove->onground > 0 && clgame.pmove->onground < clgame.pmove->numphysent )
 			cl.local.lastground = clgame.pmove->physents[clgame.pmove->onground].info;
 		else cl.local.lastground = clgame.pmove->onground; // world(0) or in air(-1)

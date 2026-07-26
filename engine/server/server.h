@@ -431,6 +431,7 @@ extern convar_t		hostname;
 extern convar_t		skill;
 extern convar_t		coop;
 extern convar_t		sv_cheats;
+extern convar_t		sv_bhop_jumpboost;
 extern convar_t		public_server;
 extern convar_t		sv_nat;
 extern convar_t		sv_speedhack_kick;
