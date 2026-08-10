@@ -1019,6 +1019,13 @@ void CL_SetUpPlayerPrediction( int dopred, int bIncludeLocalClient );
 void CL_SetIdealPitch( void );
 
 //
+// cl_bhop.c
+//
+void CL_BHop_Init( void );
+void CL_BHop_ApplyMove( usercmd_t *cmd, float frametime );
+void CL_BHop_PredictJumpBoost( const local_state_t *from, local_state_t *to, const usercmd_t *cmd );
+
+//
 // cl_qparse.c
 //
 void CL_ParseQuakeMessage( sizebuf_t *msg );

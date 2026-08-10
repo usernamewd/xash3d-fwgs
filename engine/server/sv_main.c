@@ -32,6 +32,7 @@ CVAR_DEFINE_AUTO( rcon_password, "", FCVAR_PROTECTED | FCVAR_PRIVILEGED, "remote
 CVAR_DEFINE_AUTO( rcon_enable, "1", FCVAR_PROTECTED, "enable accepting remote commands on server" );
 // TODO: CVAR_DEFINE_AUTO( sv_filterban, "1", 0, "filter banned users" );
 CVAR_DEFINE_AUTO( sv_cheats, "0", FCVAR_SERVER, "allow cheats on server" );
+CVAR_DEFINE_AUTO( sv_bhop_jumpboost, "0.02", FCVAR_SERVER, "fraction of horizontal speed gained on every jump takeoff, SA speedrun helper (requires sv_cheats 1)" );
 CVAR_DEFINE_AUTO( sv_instancedbaseline, "1", 0, "allow to use instanced baselines to saves network overhead" );
 static CVAR_DEFINE_AUTO( sv_contact, "", FCVAR_ARCHIVE|FCVAR_SERVER, "server techincal support contact address or web-page" );
 CVAR_DEFINE_AUTO( sv_minupdaterate, "10.0", FCVAR_ARCHIVE, "minimal value for 'cl_updaterate' window, 0 == unlimited" );
@@ -879,6 +880,7 @@ void SV_Init( void )
 	Cvar_RegisterVariable( &sv_minrate );
 	Cvar_RegisterVariable( &sv_maxrate );
 	Cvar_RegisterVariable( &sv_cheats );
+	Cvar_RegisterVariable( &sv_bhop_jumpboost );
 	Cvar_RegisterVariable( &sv_airmove );
 #if !XASH_DEDICATED
 	Cvar_RegisterVariable( &sv_fps );

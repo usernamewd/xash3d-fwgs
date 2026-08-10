@@ -815,6 +815,10 @@ static void CL_CreateCmd( void )
 		pcmd->cmd.msec = ms;
 	}
 
+	// SA speedrun helpers (bunnyhop, autostrafe), only active with sv_cheats 1
+	if( active )
+		CL_BHop_ApplyMove( &pcmd->cmd, host.frametime );
+
 	input_override |= CL_ProcessOverviewCmds( &pcmd->cmd );
 	input_override |= CL_ProcessShowTexturesCmds( &pcmd->cmd );
 
@@ -3674,6 +3678,7 @@ static void CL_InitLocal( void )
 
 	Voice_RegisterCvars();
 	VGui_RegisterCvars();
+	CL_BHop_Init();
 
 	// register our variables
 	Cvar_RegisterVariable( &cl_crosshair );
